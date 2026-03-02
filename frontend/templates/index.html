@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Video Conferencing App</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <div class="brand-title">Video Conferencing App</div>
+        <div class="brand-sub">100ms + Flask (Rooms v2 + Room Codes)</div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="pill">Default: <b>5 min</b></span>
+      <span class="pill">Guest via share link</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="createCard">
+      <h2>Créer une room (créateur = Host)</h2>
+      <div class="grid">
+        <label>
+          Nom de room (optionnel)
+          <input id="roomName" placeholder="ex: meeting-9pm" />
+        </label>
+        <label>
+          Durée
+          <select id="duration">
+            <option value="5" selected>5 minutes (défaut)</option>
+            <option value="10">10 minutes</option>
+          </select>
+        </label>
+        <label class="colspan2">
+          Description (optionnel)
+          <input id="roomDesc" placeholder="ex: Daily standup" />
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="createBtn">Créer la room</button>
+        <button id="createJoinBtn" class="primary">Créer &amp; rejoindre (Host)</button>
+      </div>
+
+      <div class="share hide" id="shareBox">
+        <div class="share-title">Lien à partager (ouvre automatiquement en Guest)</div>
+        <div class="share-row">
+          <input id="shareLink" readonly />
+          <button id="copyLinkBtn" class="ghost">Copier</button>
+        </div>
+        <div class="small muted">
+          Astuce: ouvre le lien dans un autre navigateur/appareil pour tester un invité.
+        </div>
+      </div>
+
+      <div class="pre" id="createOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>Rejoindre / Session</h2>
+
+      <div class="banner hide" id="warningBanner">
+        ⚠️ Fin de session imminente — temps restant: <b id="warningTime"></b>
+      </div>
+
+      <div class="grid">
+        <label>
+          Ton nom
+          <input id="userName" placeholder="Stéphane" />
+        </label>
+
+        <label>
+          Rôle
+          <div class="role-buttons">
+            <button id="joinHostBtn" class="ghost" disabled>Rejoindre (Host)</button>
+            <button id="joinGuestBtn" class="ghost" disabled>Rejoindre (Guest)</button>
+          </div>
+          <div class="small muted">Par défaut: créateur = Host, autres = Guest.</div>
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="leaveBtn" class="ghost" disabled>Leave</button>
+        <button id="endNowBtn" class="danger" disabled>End (Disable room)</button>
+      </div>
+
+      <div class="timer">
+        <span>⏱️</span>
+        <span>Temps restant:</span>
+        <b id="timeLeft">--:--</b>
+        <span id="roleTag" class="pill hide"></span>
+        <span id="endedTag" class="tag hide">ROOM DISABLED</span>
+      </div>
+
+      <div class="conference hide" id="conference">
+        <div class="controls" id="localControls">
+          <button id="muteAud">Mute</button>
+          <button id="muteVid">Hide</button>
+        </div>
+
+        <div class="host-controls hide" id="hostControls">
+          <div class="host-title">Contrôles Host</div>
+          <div class="small muted">Remote mute, kick et end-room demandent les permissions du rôle host dans ton template.</div>
+          <div class="host-actions">
+            <button id="endRoomForAllBtn" class="danger">End room for all</button>
+          </div>
+          <div class="host-peers" id="hostPeers"></div>
+        </div>
+
+        <div class="peers" id="peers"></div>
+      </div>
+
+      <div class="toast hide" id="toast"></div>
+    </section>
+
+    <section class="card subtle">
+      <h3>Help</h3>
+      <ul class="small muted">
+        <li>Le backend utilise le <b>management token</b> pour créer rooms + room codes (ne pas exposer côté client).</li>
+        <li>Le client utilise <b>getAuthTokenByRoomCode</b> avec le room code pour rejoindre.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
